@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "JobPilot \u2014 Application Assistant",
+  "version": "0.11.0",
+  "description": "JobPilot sequential automation for Workday, Hirist, Insight Global & major ATS portals with pre-submission simulation, safe Skip recovery, and verified application tracking.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "JobPilot"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "notifications",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "content_scripts": [],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

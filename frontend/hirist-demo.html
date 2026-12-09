@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hirist Tech — Local Demo Application</title>
+  <style>
+    body{margin:0;background:#071321;color:#edf2f8;font-family:system-ui,-apple-system,sans-serif;padding:32px}
+    .card{max-width:680px;margin:0 auto;background:#0d2035;border:1px solid #24415e;border-radius:14px;padding:24px}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#1a3a58;color:#f0ce82;font-size:12px;margin-bottom:10px}
+    .field{margin-bottom:14px}
+    label{display:block;font-size:13px;color:#b8cbe0;margin-bottom:6px}
+    input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #2b4a67;background:#09192b;color:#edf2f8;font-size:14px}
+    button{padding:11px 18px;border-radius:8px;border:1px solid #e0bd72;background:#c69842;color:#12243a;font-weight:700;cursor:pointer}
+    .hidden{display:none}
+  </style>
+</head>
+<body data-portal="hirist" data-hirist-form="true">
+  <main class="card">
+    <span class="badge">HIRIST LOCAL TEST FIXTURE · INDIA TECH ROLES</span>
+    <h1>Senior Cloud &amp; DevOps Engineer — Bengaluru</h1>
+    <form id="hirist-form">
+      <div class="field"><label for="h-name">Full Name *</label><input id="h-name" name="full_name" required></div>
+      <div class="field"><label for="h-email">Email Address *</label><input id="h-email" name="email" type="email" required></div>
+      <div class="field"><label for="h-phone">Phone Number *</label><input id="h-phone" name="phone" required></div>
+      <div class="field"><label for="h-exp">Total Experience (Years) *</label><input id="h-exp" name="total_experience" required></div>
+      <div class="field"><label for="h-cctc">Current CTC (LPA) *</label><input id="h-cctc" name="current_ctc" required></div>
+      <div class="field"><label for="h-ectc">Expected CTC (LPA) *</label><input id="h-ectc" name="expected_ctc" required></div>
+      <div class="field"><label for="h-notice">Notice Period *</label><input id="h-notice" name="notice_period" required></div>
+      <div class="field"><label for="h-heard">How Did You Hear About Us?</label>
+        <select id="h-heard" name="how_did_you_hear"><option value="">Please Select</option><option value="hirist">Hirist Search</option><option value="linkedin">LinkedIn</option><option value="referral">Referral</option></select>
+      </div>
+      <div class="field"><label for="h-resume">Upload Resume (PDF/DOCX) *</label><input id="h-resume" name="resume" type="file" accept=".pdf,.doc,.docx" required></div>
+      <button type="submit" data-testid="hirist-submit">Apply on Hirist</button>
+    </form>
+    <section id="hirist-confirmed" class="hidden" data-application-confirmed="true">
+      <h2>Application submitted successfully</h2>
+      <p>Thank you for applying on Hirist Demo. Your application has been received.</p>
+    </section>
+  </main>
+  <script>
+    document.getElementById('hirist-form').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('hirist-form').classList.add('hidden');
+      document.getElementById('hirist-confirmed').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

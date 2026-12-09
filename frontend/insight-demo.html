@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Insight Global — Local 3-Step Demo Application</title>
+  <style>
+    body{margin:0;background:#071321;color:#edf2f8;font-family:system-ui,-apple-system,sans-serif;padding:32px}
+    .card{max-width:680px;margin:0 auto;background:#0d2035;border:1px solid #24415e;border-radius:14px;padding:24px}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#1a3a58;color:#f0ce82;font-size:12px;margin-bottom:10px}
+    .field{margin-bottom:14px}
+    label{display:block;font-size:13px;color:#b8cbe0;margin-bottom:6px}
+    input{width:100%;padding:10px;border-radius:8px;border:1px solid #2b4a67;background:#09192b;color:#edf2f8;font-size:14px}
+    input[type="checkbox"]{width:auto;margin-right:8px}
+    button{padding:11px 18px;border-radius:8px;border:1px solid #e0bd72;background:#c69842;color:#12243a;font-weight:700;cursor:pointer}
+    .hidden{display:none}
+  </style>
+</head>
+<body data-portal="insight-global" data-insight-step="1">
+  <main class="card">
+    <span class="badge">INSIGHT GLOBAL LOCAL TEST FIXTURE · 3-STEP FLOW</span>
+    <h1>Cloud Infrastructure Engineer — Austin, TX</h1>
+    <form id="ig-form">
+      <section id="step-1" data-step="1">
+        <h2>Step 1 of 3 — Contact Information</h2>
+        <div class="field"><label for="ig-first">First Name *</label><input id="ig-first" name="first_name" required></div>
+        <div class="field"><label for="ig-last">Last Name *</label><input id="ig-last" name="last_name" required></div>
+        <div class="field"><label for="ig-email">Email Address *</label><input id="ig-email" name="email" type="email" required></div>
+        <div class="field"><label for="ig-phone">Phone Number *</label><input id="ig-phone" name="phone" required></div>
+        <div class="field"><label for="ig-city">City / State *</label><input id="ig-city" name="location" required></div>
+        <button type="button" id="to-step-2" data-testid="next-step-1">Next Step</button>
+      </section>
+      <section id="step-2" data-step="2" class="hidden">
+        <h2>Step 2 of 3 — Upload Resume (PDF/DOC/DOCX, Max 10 MB)</h2>
+        <div class="field"><label for="ig-resume">Resume Upload *</label><input id="ig-resume" name="resume" type="file" accept=".pdf,.doc,.docx" required></div>
+        <button type="button" id="to-step-3" data-testid="next-step-2">Continue</button>
+      </section>
+      <section id="step-3" data-step="3" class="hidden">
+        <h2>Step 3 of 3 — Privacy Consent &amp; Submit</h2>
+        <div class="field">
+          <label><input type="checkbox" id="ig-consent" name="privacy_consent" required aria-required="true"> I agree to the Insight Global Privacy Policy and Terms and Conditions</label>
+        </div>
+        <button type="submit" id="ig-submit" data-testid="submit-insight">Submit Application</button>
+      </section>
+    </form>
+    <section id="ig-confirmed" class="hidden" data-application-confirmed="true">
+      <h2>Application submitted</h2>
+      <p>Thank you for applying to Insight Global Demo. Your application has been received.</p>
+    </section>
+  </main>
+  <script>
+    const s1=document.getElementById('step-1'), s2=document.getElementById('step-2'), s3=document.getElementById('step-3');
+    document.getElementById('to-step-2').onclick=()=>{ s1.classList.add('hidden'); s2.classList.remove('hidden'); document.body.dataset.insightStep='2'; };
+    document.getElementById('to-step-3').onclick=()=>{ s2.classList.add('hidden'); s3.classList.remove('hidden'); document.body.dataset.insightStep='3'; };
+    document.getElementById('ig-form').addEventListener('submit', e => {
+      e.preventDefault();
+      s3.classList.add('hidden');
+      document.getElementById('ig-confirmed').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
