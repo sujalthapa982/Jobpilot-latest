@@ -1,0 +1,21 @@
+Portal,Historical v0.15 user-reported Apply result,v0.16 live status,Next test
+Peerlist,1,Not tested,External handoff
+Michael Page,1,Not tested,Apply with CV
+Jobringer,0,Not tested,Regression; recheck detection and result
+MyCareernet,0,Not tested,Login gate
+Talent500,1,Not tested,Retest
+Jobiba,1,Not tested,External handoff / Next
+JobPeer,1,Not tested,Resume and form
+JustJob,1,Not tested,Phone autofill
+Hirist,1,Not tested,Preserve Apply
+Adecco,0,Excluded,Excluded by user
+Jobot,1,Not tested,User reported 100% in test
+ZipRecruiter,Inconclusive,Not tested,Already Applied; fresh vacancy needed
+Idealist,1,Not tested,Post-Apply form
+Snagajob,1,Not tested,Post-Apply form
+Insight Global,1,Not tested,Document attachment
+Jobcase,1,Not tested,Post-Apply form
+WayUp,1,Not tested,Post-Apply form
+NCS,1,Not tested,Retest
+TechFetch,1,Not tested,Retest
+Ladders,1,Not tested,Retest

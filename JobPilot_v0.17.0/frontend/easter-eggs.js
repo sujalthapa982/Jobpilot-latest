@@ -1,0 +1,34 @@
+(()=>{
+  const $=s=>document.querySelector(s);
+  const moodLines=[
+    'The queue is moving. Try not to look directly at it.',
+    'Another portal. They really enjoy making this difficult.',
+    'Your resume is getting more passport stamps than you.',
+    'Still processing. The browser has requested a snack.',
+    'Application machinery warming up. Human patience not included.',
+    'Recruiter has entered the chat. Act natural.',
+    'Tabs are multiplying. We are choosing not to discuss it.',
+    'A small step for the queue. A large step away from spreadsheet chaos.',
+    'JobPilot is on it. The portal is being dramatic.',
+    'Please hold. The internet is doing internet things.'
+  ];
+  let lastMood=-1;
+  window.jobPilotNextMood=()=>{let i=Math.floor(Math.random()*moodLines.length);if(moodLines.length>1&&i===lastMood)i=(i+1)%moodLines.length;lastMood=i;const el=$('#pilot-mood');if(el){const t=el.querySelector('span:last-child');if(t)t.textContent=moodLines[i];}};
+  function setGreeting(){const h=$('#greeting-heading');if(!h)return;const hour=new Date().getHours();const label=hour>=5&&hour<12?'Good morning':hour>=12&&hour<17?'Good afternoon':hour>=17&&hour<21?'Good evening':'Good night';h.innerHTML=`${label}<span class="period">.</span>`;}
+  setGreeting();setInterval(setGreeting,60000);
+  const trigger=$('#breakroom-trigger');let taps=0,timer=null;
+  trigger?.addEventListener('click',()=>{taps++;trigger.classList.add('pressed');setTimeout(()=>trigger.classList.remove('pressed'),140);clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(taps>=5){taps=0;openBreakRoom();}});
+  let keyBuffer='';document.addEventListener('keydown',e=>{if(!e.shiftKey||e.ctrlKey||e.altKey||e.metaKey)return;if(!document.querySelector('#page-dashboard.page.active'))return;const tag=(e.target?.tagName||'').toLowerCase();if(['input','textarea','select'].includes(tag)||e.target?.isContentEditable)return;if(e.key.length!==1)return;keyBuffer=(keyBuffer+e.key.toUpperCase()).slice(-9);if(keyBuffer==='PILOTMODE'){keyBuffer='';openNightfall();}});
+  function shell(content){const root=document.createElement('div');root.className='jp-secret-backdrop';root.innerHTML=`<section class="jp-secret-panel" role="dialog" aria-modal="true">${content}</section>`;root.addEventListener('click',e=>{if(e.target===root)root.remove();});document.body.append(root);const close=root.querySelector('[data-close]');close?.addEventListener('click',()=>root.remove());return root;}
+  function openNightfall(){const root=shell(`<button class="jp-secret-close" data-close>Close ×</button><div class="jp-secret-kicker">JOBPILOT / INTERNAL CHANNEL</div><h2>PROJECT NIGHTFALL</h2><p class="jp-secret-copy">Someone found the other switch. Please act like this was intentional.</p><div class="jp-radar"></div><div class="jp-nightfall-grid"><div class="jp-nightfall-cell"><b>FLIGHT DECK</b><span>Mostly operational.</span></div><div class="jp-nightfall-cell"><b>RECRUITER RADAR</b><span>Suspiciously quiet.</span></div><div class="jp-nightfall-cell"><b>HUMAN STATUS</b><span>Needs coffee.</span></div></div><p class="jp-secret-copy">MISSION: GET HIRED. SIDE QUEST: FIGURE OUT WHO APPROVED THIS UI.</p><button class="jp-secret-btn" data-close>Back to work</button>`);root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>root.remove()));}
+  function openBreakRoom(){const root=shell(`<button class="jp-secret-close" data-close>Exit ×</button><div class="jp-secret-kicker">RAIGEN'S BREAK ROOM / UNPAID INTERN LOUNGE</div><h2>Thought I wasn't working?</h2><p class="jp-secret-copy">Take a lap. Collect two apples. Then we can discuss your attitude.</p><div class="jp-game-meta"><span id="snake-score">APPLES: 0 / 2</span><span>ARROWS / WASD</span></div><canvas class="jp-snake-canvas" id="jp-snake" width="420" height="300" aria-label="Snake game"></canvas><div class="jp-secret-copy" id="snake-hint" style="text-align:center">Collect exactly two apples. No overtime.</div><div id="snake-reveal" hidden><img class="jp-meme" src="/assets/raigen-break-room-baby.jpg" alt="Baby meme with crying emoji and the word Soon"><div class="jp-reveal">Stop being so salty bout this 😡</div><p class="jp-secret-copy" style="text-align:center">Bro gave me two apples and thinks we're even.</p></div><div style="display:flex;justify-content:center;gap:9px;margin-top:14px"><button class="jp-secret-btn" id="snake-restart">Restart game</button><button class="jp-secret-close" data-close>Back to JobPilot</button></div>`);
+    const canvas=root.querySelector('#jp-snake'),ctx=canvas.getContext('2d'),cell=20,cols=21,rows=15;let snake,dir,nextDir,apple,score,loop,done=false;
+    function randomApple(){let a;do{a={x:Math.floor(Math.random()*cols),y:Math.floor(Math.random()*rows)}}while(snake.some(s=>s.x===a.x&&s.y===a.y));return a;}
+    function draw(){ctx.fillStyle='#101a19';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='rgba(220,208,184,.06)';for(let x=0;x<=cols;x++){ctx.beginPath();ctx.moveTo(x*cell,0);ctx.lineTo(x*cell,canvas.height);ctx.stroke()}for(let y=0;y<=rows;y++){ctx.beginPath();ctx.moveTo(0,y*cell);ctx.lineTo(canvas.width,y*cell);ctx.stroke()}ctx.fillStyle='#d56f70';ctx.beginPath();ctx.arc(apple.x*cell+10,apple.y*cell+10,7,0,Math.PI*2);ctx.fill();snake.forEach((s,i)=>{ctx.fillStyle=i?'#8fb79a':'#d7c19b';ctx.beginPath();ctx.roundRect(s.x*cell+2,s.y*cell+2,16,16,5);ctx.fill()});}
+    function reset(){clearInterval(loop);snake=[{x:8,y:7},{x:7,y:7},{x:6,y:7}];dir={x:1,y:0};nextDir=dir;score=0;done=false;apple=randomApple();root.querySelector('#snake-reveal').hidden=true;root.querySelector('#snake-score').textContent='APPLES: 0 / 2';root.querySelector('#snake-hint').textContent='Collect exactly two apples. No overtime.';draw();loop=setInterval(tick,145);canvas.focus?.();}
+    function tick(){if(done)return;dir=nextDir;const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(head.x<0||head.y<0||head.x>=cols||head.y>=rows||snake.some(s=>s.x===head.x&&s.y===head.y)){reset();root.querySelector('#snake-hint').textContent='You crashed. Even the snake needs onboarding. Try again.';return;}snake.unshift(head);if(head.x===apple.x&&head.y===apple.y){score++;root.querySelector('#snake-score').textContent=`APPLES: ${score} / 2`;if(score>=2){done=true;clearInterval(loop);root.querySelector('#snake-reveal').hidden=false;root.querySelector('#snake-hint').textContent='BREAK TIME HAS BEEN REVOKED.';}else apple=randomApple();}else snake.pop();draw();}
+    function steer(x,y){if(x!==-dir.x||y!==-dir.y)nextDir={x,y};}
+    function key(e){const m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};if(m[e.key]){e.preventDefault();steer(...m[e.key]);}}
+    document.addEventListener('keydown',key);root.querySelector('[data-close]')?.addEventListener('click',()=>document.removeEventListener('keydown',key));root.querySelector('#snake-restart').onclick=reset;reset();
+  }
+})();
